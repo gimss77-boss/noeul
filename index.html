@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  노을 당구동호회 점수판 v1.14 — 독립형 PWA 패키지 (2026-12-27 제작)
-  · 원본: 피클 미니앱 v1.14 (md5 772ed90c23b36d7be375e0d3e3fdebf9) 그대로 복사
+  노을 당구동호회 점수판 v1.15 — 독립형 PWA 패키지 (2026-12-28 갱신)
+  · 원본: 피클 미니앱 v1.15 (md5 9419816997033951cbc5fe5536b0a6f4) 과 같은 코드 + 아래 PWA 추가분
   · 추가한 것: 매니페스트 연결, 테마색 #0f3d28, 홈 화면 추가용 메타/아이콘,
                첫 실행 회원 16명 초기 명단(경기 기록 0건), 폰트 폴백, 서비스 워커 등록
   · 로직(경기 규칙·점수판·타이머)은 원본과 같다.
@@ -552,6 +552,20 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
 .stat-card .sc-head2 b{font-family:var(--font-num);font-size:1rem;color:var(--ink-2);font-weight:400}
 .stat-card em{font-style:normal;font-size:.92rem;color:var(--ink-2)}
 .stat-card em big{font-family:var(--font-num);font-size:1.15rem;color:var(--ink)}
+/* ============ v1.15: 통계 상대 선택 ============ */
+.opp-row{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+.opp-row label{flex:0 0 auto;font-family:var(--font-title);font-size:1.12rem;line-height:1.2;color:#ffeec4;letter-spacing:var(--name-ls);margin-right:calc(var(--name-ls) * -1)}
+#stats-opp{
+  flex:1 1 auto;min-width:0;min-height:54px;padding:8px 44px 8px 14px;border-radius:14px;
+  border:3px solid rgba(251,245,228,.45);background:rgba(255,255,255,.08);color:#fff7dc;
+  font-family:var(--font-title);font-size:1.15rem;line-height:1.2;
+  -webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#ffe9b8 50%),linear-gradient(135deg,#ffe9b8 50%,transparent 50%);
+  background-position:calc(100% - 24px) 50%,calc(100% - 16px) 50%;background-size:8px 8px;background-repeat:no-repeat;
+}
+#stats-opp option{color:#1b1a14;background:#fffdf3;font-family:var(--font-body)}
+.stat-card em.stat-vs-line{font-size:.92rem;color:#5b4420;padding-top:4px;border-top:1px dashed rgba(0,0,0,.14)}
+.stat-card em.stat-vs-line big{font-family:var(--font-num);font-size:1.1rem;color:var(--ink)}
 .rank{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.09);border:2px solid rgba(251,245,228,.25);min-width:0}
 .rank .no{font-family:var(--font-num);width:28px;color:#ffe9b8}
 .rank .nm{flex:1;min-width:0;font-family:var(--font-title);font-size:1.08rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1160,7 +1174,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
         <span id="clock-date">—</span>
         <b id="clock-time">--:--</b>
       </div>
-      <p class="fine home-version">노을 당구동호회 점수판 v1.14</p>
+      <p class="fine home-version">노을 당구동호회 점수판 v1.15</p>
     </div>
   </section>
 
@@ -1237,6 +1251,10 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
       <h2>통계보기</h2>
     </div>
     <div class="chips" id="stats-picker"></div>
+    <div class="opp-row">
+      <label for="stats-opp">상대</label>
+      <select id="stats-opp" aria-label="상대 선택"></select>
+    </div>
     <div id="stats-body"></div>
     <h3 class="sec-title">동호회 순위</h3>
     <div class="tabs" id="rank-tabs">
@@ -1301,6 +1319,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
       <h3>6. 경기기록과 통계</h3>
       <p>경기를 마치면 기록이 저장됩니다. 경기기록은 3구·4구로 나뉘어 10경기씩 보이고, 간단한 메모를 남길 수 있습니다. 통계보기에서는 회원별 애버리지와 승패를 볼 수 있습니다.</p>
       <p><b>동호회 순위</b>는 <b>3구 순위 / 4구 순위</b> 버튼으로 종목을 골라, 그 종목의 <b>에버리지(AVG)가 높은 순</b>으로 봅니다. 그 종목 기록이 없는 회원은 목록 맨 아래에 <b>—</b>로 나옵니다.</p>
+      <p><b>상대</b>에서 회원을 고르면 그 선수와 <b>서로 다른 팀으로 붙은 경기</b>만 모아 전적과 <b>상대 평균 AVG</b>를 보여 줍니다. 같은 팀으로 나온 복식·스카치 더블 경기는 빼고 셉니다. <b>전체 (모든 경기)</b>로 돌리면 지금까지의 전체 전적입니다.</p>
     </div>
 
     <div class="help-card">
@@ -1353,7 +1372,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
     </div>
 
     <a class="ask-link" href="prompt:노을 당구동호회 점수판에서 이 부분을 이렇게 고쳐 주세요.">아롱에게 고칠 점 말하기</a>
-    <p class="fine">노을 당구동호회 점수판 v1.14</p>
+    <p class="fine">노을 당구동호회 점수판 v1.15</p>
   </section>
 
 </div>
@@ -1409,7 +1428,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;
 (function(){
 'use strict';
 
-var VERSION = '1.14';
+var VERSION = '1.15';
 
 /* ================= 저장 키 ================= */
 var KEYS = {
@@ -1432,6 +1451,7 @@ var S = {
   recSport: '3',
   recPage: 0,
   statPick: null,
+  statOpp: '',
   rankSport: '3',
   rematch: null
 };
@@ -3943,6 +3963,47 @@ function statCardHTML(title, s, sport){
     '<em>평균 애버리지 <big>' + (s.visits ? fmtAvgVal(avgUnits(s.pts, sport) / s.visits) : '—') + '</big></em>' +
     '<em>최고 애버리지 <big>' + (s.best === null ? '—' : fmtAvgVal(s.best)) + '</big> · ' + s.visits + '이닝</em></div>';
 }
+/* v1.15: 통계보기에서 고른 상대와의 전적. 기준 선수(id)와 상대(oppId)가 서로 다른 팀으로 붙은 경기만 세고,
+   같은 팀으로 나온 복식·스카치 더블 경기는 뺀다. 상대가 그 경기에서 올린 점수·이닝도 함께 모은다. */
+function computeVsStats(id, oppId, sport){
+  var out = { games:0, wins:0, losses:0, draws:0, pts:0, visits:0, best:null, oppPts:0, oppVisits:0 };
+  S.games.forEach(function(g){
+    if(String(g.sport) !== String(sport)) return;
+    var me = null, myTeam = null, opp = null, oppTeam = null;
+    g.teams.forEach(function(t){
+      t.players.forEach(function(p){
+        if(p.id === id){ me = p; myTeam = t; }
+        if(p.id === oppId){ opp = p; oppTeam = t; }
+      });
+    });
+    if(!me || !opp || myTeam === oppTeam) return;
+    out.games++;
+    out.pts += me.score || 0;
+    out.visits += me.visits || 0;
+    out.oppPts += opp.score || 0;
+    out.oppVisits += opp.visits || 0;
+    if(me.visits){
+      var a = avgUnits(me.score, sport) / me.visits;
+      if(out.best === null || a > out.best) out.best = a;
+    }
+    if(g.winnerIndex >= 0 && g.teams[g.winnerIndex] === myTeam) out.wins++;
+    else if(g.winnerIndex >= 0) out.losses++;
+    else out.draws++;
+  });
+  return out;
+}
+/* v1.15: 기존 statCardHTML 카드 그대로 아래에 상대 평균 한 줄을 붙인다.
+   상대와 치른 그 종목 경기가 없으면 안내 문구를 대신 보여 준다. */
+function statCardVsHTML(title, s, sport, oppName){
+  var card = statCardHTML(title, s, sport);
+  if(!s.games){
+    return card.replace('<em>이 종목 경기가 아직 없습니다.</em>',
+      '<em class="stat-vs-line">상대 ' + esc(oppName) + '님과 치른 이 종목 경기가 아직 없습니다.</em>');
+  }
+  var avg = s.oppVisits ? fmtAvgVal(avgUnits(s.oppPts, sport) / s.oppVisits) : '—';
+  return card.slice(0, card.lastIndexOf('</div>')) +
+    '<em class="stat-vs-line">상대 ' + esc(oppName) + ' 평균 AVG <big>' + avg + '</big></em></div>';
+}
 /* 동호회 순위: 선택한 종목의 에버리지(AVG) 높은 순. 그 종목 기록이 없는 회원은 맨 아래에 — 로 */
 function rankRows(sport){
   var rows = sortedMembers().map(function(m){
@@ -3999,6 +4060,18 @@ function renderStats(){
   var ms = sortedMembers();
   var pickOk = S.members.some(function(m){ return m.id === S.statPick; });
   if(!pickOk && ms.length) S.statPick = ms[0].id;
+  /* v1.15: 상대 선택 — 기준 선수 본인이거나 없는 회원이면 전체로 되돌린다 */
+  if(S.statOpp && (S.statOpp === S.statPick || !S.members.some(function(m){ return m.id === S.statOpp; }))) S.statOpp = '';
+  var oppSel = byId('stats-opp');
+  if(oppSel){
+    var oppHtml = '<option value="">전체 (모든 경기)</option>';
+    ms.forEach(function(m){
+      if(m.id === S.statPick) return;
+      oppHtml += '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>';
+    });
+    oppSel.innerHTML = oppHtml;
+    oppSel.value = S.statOpp || '';
+  }
   if(!ms.length){
     picker.innerHTML = '';
     byId('stats-body').innerHTML = '<p class="empty">등록된 회원이 없습니다.<br>회원관리에서 회원을 먼저 등록하세요.</p>';
@@ -4012,12 +4085,21 @@ function renderStats(){
   for(var i=0;i<chips.length;i++){
     chips[i].addEventListener('click', function(){
       S.statPick = this.getAttribute('data-pick-stat');
+      if(S.statOpp === S.statPick) S.statOpp = '';
       renderStats();
     });
   }
   var me = S.members.filter(function(x){ return x.id === S.statPick; })[0];
+  var opp = S.statOpp ? S.members.filter(function(x){ return x.id === S.statOpp; })[0] : null;
   var body = byId('stats-body');
   if(!me){ body.innerHTML = ''; }
+  else if(opp){
+    var v3 = computeVsStats(me.id, opp.id, '3');
+    var v4 = computeVsStats(me.id, opp.id, '4');
+    body.innerHTML =
+      '<p class="sec-title" style="margin-top:0"><span class="nm-ls">' + esc(me.name) + '</span>님 vs <span class="nm-ls">' + esc(opp.name) + '</span>님 전적</p>' +
+      '<div class="stat-cards">' + statCardVsHTML('3구', v3, '3', opp.name) + statCardVsHTML('4구', v4, '4', opp.name) + '</div>';
+  }
   else{
     var s3 = computeStats(me.id, '3');
     var s4 = computeStats(me.id, '4');
@@ -4170,6 +4252,13 @@ function bindEvents(){
     renderRecords();
   });
 
+  /* v1.15: 통계보기 상대 선택 */
+  var statOppSel = byId('stats-opp');
+  if(statOppSel) statOppSel.addEventListener('change', function(){
+    S.statOpp = this.value || '';
+    renderStats();
+  });
+
   /* 동호회 순위: 3구 / 4구 선택 */
   var rkTabs = byId('rank-tabs');
   if(rkTabs) rkTabs.addEventListener('click', function(e){
@@ -4222,6 +4311,7 @@ try{
     renderPad: renderPad, TAP: TAP,
     openPlayerPicker: openPlayerPicker, previewTarget: previewTarget, roundTarget: roundTarget,
     openRecordDetail: openRecordDetail, renderRecords: renderRecords, renderStats: renderStats,
+    computeVsStats: computeVsStats, statCardVsHTML: statCardVsHTML,
     summaryHTML: summaryHTML, step4HTML: step4HTML, renderMembers: renderMembers, askDeleteMember: askDeleteMember,
     startRematch: startRematch, beginRematch: beginRematch, cancelRematch: cancelRematch,
     makeRematchState: makeRematchState, buildRematchLive: buildRematchLive, rematchBodyHTML: rematchBodyHTML,

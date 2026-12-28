@@ -1,10 +1,10 @@
-/* 노을 당구동호회 점수판 v1.14 — 독립형 PWA 서비스 워커
+/* 노을 당구동호회 점수판 v1.15 — 독립형 PWA 서비스 워커
  * 캐시 우선(Cache-First): 한 번 받아 둔 파일은 인터넷이 끊겨도 그대로 연다.
  * 앱을 새 버전으로 바꿀 때는 아래 CACHE 이름의 버전을 올리면(old 캐시는 activate 에서 지움)
  * 휴대폰이 새 파일을 다시 받는다. */
 'use strict';
 
-var CACHE = 'noeul-v1.14-pwa';
+var CACHE = 'noeul-v1.15-pwa';
 var PRECACHE = [
   './',
   './index.html',
