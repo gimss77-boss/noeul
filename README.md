@@ -1,4 +1,4 @@
-# 노을 당구동호회 점수판 (v1.14)
+# 노을 당구동호회 점수판 (v1.16)
 
 **주소: https://gimss77-boss.github.io/noeul/**
 
@@ -32,7 +32,7 @@
 |---|---|
 | `index.html` | 점수판 본체 (3구·4구 개인전, 복식, 스카치 더블, 타이머) |
 | `manifest.webmanifest` | 앱 이름·아이콘·테마색 설정 |
-| `sw.js` | 서비스 워커 (오프라인 사용, 캐시 `noeul-v1.14-pwa`) |
+| `sw.js` | 서비스 워커 (오프라인 사용, 캐시 `noeul-v1.16-pwa`) |
 | `icon-192.png`, `icon-512.png` | 앱 아이콘 |
 | `icon-maskable-192.png`, `icon-maskable-512.png` | 안드로이드 적응형 아이콘 |
 | `apple-touch-icon.png` | 아이폰 홈 화면 아이콘 |
@@ -41,6 +41,6 @@
 ## 새 버전을 올릴 때
 
 1. `index.html`을 새 버전으로 바꿉니다.
-2. `sw.js`의 `var CACHE = 'noeul-v1.14-pwa';`에서 버전을 올립니다 (예: `noeul-v1.15-pwa`).
+2. `sw.js`의 `var CACHE = 'noeul-v1.16-pwa';`에서 버전을 올립니다 (예: `noeul-v1.17-pwa`).
 3. 변경한 파일을 올립니다. 휴대폰에서 앱을 두 번 열면 새 버전이 됩니다.
    회원 명단·핸디·경기 기록은 그대로 남습니다.
