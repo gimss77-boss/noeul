@@ -4,7 +4,7 @@
  * 휴대폰이 새 파일을 다시 받는다. */
 'use strict';
 
-var CACHE = 'noeul-v1.16-pwa';
+var CACHE = 'noeul-v1.16.1-pwa';
 var PRECACHE = [
   './',
   './index.html',
